@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ค้นหาตารางเรียน E.Tech</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-container">
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">📚</span>
+          <h1 class="logo-text">E.Tech Schedule</h1>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="hero-section">
+        <div class="hero-text">
+          <h2>ค้นหาตารางเรียนห้อง E-TECH</h2>
+          <p>เว็บค้นหาตารางเรียนห้อง ของวิทยาลัยอี.เทค โดยกรอก ห้อง, ปีการศึกษาและ เทอม</p>
+        </div>
+        <div class="hero-visual">📅</div>
+      </div>
+
+      <section class="form-card">
+        <form id="scheduleForm" class="form-container">
+          <fieldset class="form-fieldset">
+            <legend class="form-title">ป้อนห้องของคุณ</legend>
+            
+            <div class="form-field full-width">
+              <label for="room" class="form-label">
+                <span class="label-icon">🏫</span>
+                <span>ห้อง</span>
+              </label>
+              <input 
+                id="room" 
+                name="room" 
+                type="text" 
+                placeholder="เช่น : BTD.1/7" 
+                class="form-input"
+                required 
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="year" class="form-label">
+                  <span class="label-icon">📖</span>
+                  <span>ปีการศึกษา</span>
+                </label>
+                <select id="year" name="year" class="form-select" required>
+                  <option value="2567">2567</option>
+                  <option value="2568" selected>2568</option>
+                  <option value="2569">2569</option>
+                  <!-- <option value="2570">2570</option> -->
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="term" class="form-label">
+                  <span class="label-icon">⏳</span>
+                  <span>เทอม</span>
+                </label>
+                <select id="term" name="term" class="form-select" required>
+                  <option value="1" selected>1</option>
+                  <option value="2">2</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+              <span class="btn-icon">🔍</span>
+              <span>ค้นหาตารางเรียน</span>
+            </button>
+          </fieldset>
+        </form>
+
+        <div class="note-section">
+          <p class="note">หมายเหตุ: ถ้ากรอกแล้ว กดค้นหาตารางเรียน แล้วขึ้น "ยังไม่เปิดระบบ" แสดงว่าฝ่ายวิชาการกำลังทำตารางเรียนให้อยู่</p>
+          <p class="note">(ส่วนมากจะเป็นตอนเลื่อนชั้นปี หรือ ขึ้นเทอมใหม่)</p>
+          <p class="note">สามารถค้นหาตารางเรียน ปีการศึกษาเเละ เทอมเก่าได้</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 BEST | เว็บค้นหาตารางเรียน E.Tech</p>
+    </footer>
+  </div>
+
+  <script>
+    const form = document.getElementById('scheduleForm');
+    const baseUrl = 'https://e-sis.e-tech.ac.th/etech/Moduls/Academics/table_student_module.php';
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const room = document.getElementById('room').value.trim();
+      const year = document.getElementById('year').value;
+      const term = document.getElementById('term').value;
+
+      if (!room) {
+        alert('กรุณากรอกห้องก่อน');
+        return;
+      }
+
+      const params = new URLSearchParams({
+        sel_class: '',
+        id_class: room,
+        r: '1',
+        l: '1',
+        d: '6',
+        syear: year,
+        sterm: term,
+        setpublic: 'Y',
+        types: 'P'
+      });
+
+      const targetUrl = `${baseUrl}?${params.toString()}`;
+      window.open(targetUrl, '_blank');
+    });
+  </script>
+</body>
+</html>
